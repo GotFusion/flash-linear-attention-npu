@@ -9,7 +9,7 @@
 轮换、每 token 一个 VF 和 Mutex 同步。A5 的 V=128/V=256 统一使用同一 Engine；A6 通过 arch92
 独立 Engine 接入同一算法路径并使用 A6 的静态 UB 预算；A2/A3 继续走兼容实现。
 
-保留 KDA 原接口，包括向量 gate、128 维 dt_bias、K-first、空请求、非连续输入及各输出组合。host 依次完成形状检查、维度与 stride 填充、属性检查、分核和 UB 规划，复用既有公开接口校验。
+保留 KDA 原接口，包括向量 gate、128 维 dt_bias、K-first、空请求、非连续输入及各输出组合。host 依次完成形状检查、维度与 stride 填充、属性检查（含 `scale` 有限 FP32 校验与 `safe_gate=true` 时 `lower_bound ∈ [-5, 0)` 有限性校验）、分核和 UB 规划，复用既有公开接口校验。
 
 ### A2/A3 平台边界
 
