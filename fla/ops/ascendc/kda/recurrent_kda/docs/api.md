@@ -44,7 +44,7 @@ Shape 符号统一引用 [KDA 模型符号表](../../README.md#model-shape-symbo
 | 名称 | 类型 | 默认值 | 取值范围 | 说明 |
 | --- | --- | --- | --- | --- |
 | `layout` | str | `BSND` | `{"BSND", "TND"}` | 输入布局 |
-| `scale` | float? | Python 为 `K ** -0.5`；aclnn 由调用方传入 | 有限 FP32 浮点数（非 NaN/Inf 且转为 FP32 不溢出） | 乘到 query 上 |
+| `scale` | float? | Python 为 `K ** -0.5`；aclnn 由调用方传入 | 浮点数 | 乘到 query 上 |
 | `output_final_state` | bool | `false` | `{false, true}` | Python 主入口是否返回最终状态 |
 | `inplace_final_state` | bool | `true` | `{false, true}` | 是否把最终状态写回 `initial_state` |
 | `use_qk_l2norm_in_kernel` | bool | `false` | `{false, true}` | 是否在 kernel 内对 q/k 做 L2 normalize |
@@ -230,7 +230,7 @@ A6 的 V=256 在 arch92 engine 内按 128 切片串行处理。
 - 仅支持 `layout="BSND"` 和 `layout="TND"`。ACLNN `layout=nullptr` 返回
   `161002`（`ACLNN_ERR_PARAM_INVALID`）。
 - `use_gate_in_kernel=false` 时 `A_log/dt_bias/safe_gate` 必须为空或 false。
-- `scale` 必须为有限 FP32 浮点数（禁止 `NaN`、`±Inf` 以及转为 FP32 后溢出的值），非法时返回 `161002`（`ACLNN_ERR_PARAM_INVALID`）；`safe_gate=true` 时 `lower_bound` 须为有限数且位于 `[-5, 0)`，非法同样返回 `161002`。
+- `scale` 必须为有限 FP32 浮点数（禁止 `NaN`、`±Inf` 以及转为 FP32 后溢出的值）；`safe_gate=true` 时 `lower_bound` 须为有限数且位于 `[-5, 0)`。
 
 ## 8. 异常与返回码
 
